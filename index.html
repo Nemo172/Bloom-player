@@ -3,23 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bloom Player</title>
+    <title>Player de Vídeo</title>
     <link rel="stylesheet" href="g.css">
 </head>
 <body>
     <details class="menu" open>
         <summary>Menu</summary>
-        <details open>
-            <summary>Seção</summary>
-             <ul id="listaSecoes"></ul>
-             <input type="text" id="nomeSecao" placeholder="Nova seção">
-              <button id="adds" type="button">Adicionar</button>
-        </details> 
-       
-       
+
+        <p>Seções</p>
+        <input type="text" id="nomeSecao" placeholder="Nova seção">
+        <button id="adds" type="button">Adicionar</button>
+        <ul id="listaSecoes"></ul>
 
         <details>
-            <summary>Saves</summary>
+            <summary>Arquivo (.txt)</summary>
             <div>
                 <button id="btnImportarTxt" type="button">Importar .txt</button>
                 <button id="btnSalvarArquivoDireto" type="button">Salvar .txt</button>
@@ -41,8 +38,6 @@
         <div id="formEpisodio">
             <input type="text" id="tituloEpisodio" placeholder="Título (ex: E1 ∙ Título)">
             <input type="text" id="urlEpisodio" placeholder="Caminho/URL do vídeo (ex: Midia/ep1.mp4)">
-            <button type="button" id="btnUploadMp4">Upload .mp4 para pasta</button>
-            <input type="file" id="inputUploadMp4" accept="video/mp4,.mp4" style="display: none;">
             <button id="addEpisodioBtn" class="btn-episodios" type="button">+ Episódio na seção</button>
         </div>
     </div>
