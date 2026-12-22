@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Player</title>
+    <link rel="stylesheet" href="g.css">
+</head>
+<body>
+    <details class="menu" open>
+        <summary>Menu</summary>
+        <details open>
+            <summary>Seção</summary>
+             <ul id="listaSecoes"></ul>
+             <input type="text" id="nomeSecao" placeholder="Nova seção">
+              <button id="adds" type="button">Adicionar</button>
+        </details> 
+       
+       
+
+        <details>
+            <summary>Saves</summary>
+            <div>
+                <button id="btnImportarTxt" type="button">Importar .txt</button>
+                <button id="btnSalvarArquivoDireto" type="button">Salvar .txt</button>
+                <button id="btnExportarTxt" type="button">Exportar .txt</button>
+                <input type="file" id="inputArquivoTxt" accept=".txt,.json,text/plain" style="display: none;">
+            </div>
+        </details>
+    </details>
+
+    <main class="video-container">
+        <video id="meuPlayer" controls>
+            <source id="videoSource" src="" type="video/mp4">
+        </video>
+    </main>
+
+    <div class="area-episodios">
+        <ul class="lista-episodios" id="listaEpisodios"></ul>
+
+        <div id="formEpisodio">
+            <input type="text" id="tituloEpisodio" placeholder="Título (ex: E1 ∙ Título)">
+            <input type="text" id="urlEpisodio" placeholder="Caminho/URL do vídeo (ex: Midia/ep1.mp4)">
+            <button type="button" id="btnUploadMp4">Upload .mp4 para pasta</button>
+            <input type="file" id="inputUploadMp4" accept="video/mp4,.mp4" style="display: none;">
+            <button id="addEpisodioBtn" class="btn-episodios" type="button">+ Episódio na seção</button>
+        </div>
+    </div>
+
+    <script src="js/u2.js"></script>
+    <script src="js/u3.js"></script>
+    <script src="js/u1.js"></script>
+</body>
+</html>
