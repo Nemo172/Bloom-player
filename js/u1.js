@@ -7,9 +7,6 @@ const inputTituloEp = document.getElementById("tituloEpisodio");
 const inputUrlEp = document.getElementById("urlEpisodio");
 const botaoAddEp = document.getElementById("addEpisodioBtn");
 
-const btnUploadMp4 = document.getElementById("btnUploadMp4");
-const inputUploadMp4 = document.getElementById("inputUploadMp4");
-
 const btnExportarTxt = document.getElementById("btnExportarTxt");
 const btnImportarTxt = document.getElementById("btnImportarTxt");
 const btnSalvarArquivoDireto = document.getElementById("btnSalvarArquivoDireto");
@@ -325,38 +322,6 @@ if (inputUrlEp) {
     inputUrlEp.addEventListener("keydown", (event) => {
         if (event.key === "Enter") {
             adicionarEpisodioNaSecao();
-        }
-    });
-}
-
-if (btnUploadMp4 && inputUploadMp4) {
-    btnUploadMp4.addEventListener("click", () => {
-        inputUploadMp4.click();
-    });
-
-    inputUploadMp4.addEventListener("change", async (event) => {
-        const arquivo = event.target.files && event.target.files[0];
-        if (!arquivo) return;
-
-        try {
-            const caminhoSalvo = await window.PlayerModulo.enviarMp4ParaPastaProjeto(arquivo);
-
-            if (inputTituloEp && !inputTituloEp.value.trim()) {
-                inputTituloEp.value = arquivo.name.replace(/\.[^/.]+$/, "");
-            }
-            if (inputUrlEp) {
-                inputUrlEp.value = caminhoSalvo;
-            }
-
-            window.PlayerModulo.trocarVideo(caminhoSalvo);
-            alert(`Arquivo salvo em "${caminhoSalvo}". Agora clique em "+ Episódio na seção" e salve no .txt.`);
-        } catch (err) {
-            alert(
-                "Não foi possível enviar para a pasta do projeto. Certifique-se de rodar o servidor local e abrir por http://localhost:3000.\n" +
-                err.message
-            );
-        } finally {
-            event.target.value = "";
         }
     });
 }

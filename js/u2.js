@@ -82,30 +82,7 @@
         }
     }
 
-    async function enviarMp4ParaPastaProjeto(arquivo) {
-        const resposta = await fetch("/api/upload", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/octet-stream",
-                "X-File-Name": encodeURIComponent(arquivo.name)
-            },
-            body: arquivo
-        });
-
-        if (!resposta.ok) {
-            throw new Error("Servidor local não respondeu ao upload.");
-        }
-
-        const dados = await resposta.json();
-        if (!dados.ok || !dados.caminhoRelativo) {
-            throw new Error(dados.erro || "Erro ao salvar o arquivo na pasta do projeto.");
-        }
-
-        return dados.caminhoRelativo;
-    }
-
     window.PlayerModulo = {
-        trocarVideo,
-        enviarMp4ParaPastaProjeto
+        trocarVideo
     };
 })();
