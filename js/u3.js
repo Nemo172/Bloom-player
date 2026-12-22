@@ -97,7 +97,7 @@
                 const arquivo = await handle.getFile();
                 const texto = await arquivo.text();
                 await onCarregarTexto(texto);
-                alert(`Arquivo "${arquivo.name}" carregado com permissão manual!`);
+                alert(`Arquivo "${arquivo.name}" carregado com sucesso`);
                 return;
             } catch (err) {
                 if (err && err.name === "AbortError") return;
